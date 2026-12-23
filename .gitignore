@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+*.log
+node_modules/
+__pycache__/
+# 个人剧本、参考图、导出素材和本地测试放在这里
+/workspace/
+/.local/

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="364" viewBox="0 0 1200 364" fill="none" stroke="#193e40" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">
+  <title>八喜的六秒钟 · 摆正鼠标</title>
+  <desc>三格动作练习。八喜听到有人找他帮忙，马上伸爪。听见同事改口，他的爪悬住。最后装作若无其事地摆正鼠标。</desc>
+  <defs>
+    <clipPath id="frame"><rect width="376" height="270" rx="10"/></clipPath>
+    <pattern id="keys" width="15" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="12" height="7" rx="1.5" fill="#fffefa" stroke-width="1.3"/></pattern>
+    <g id="office">
+      <rect width="376" height="270" fill="#c4d8d3" stroke="none"/>
+      <path fill="#e6eeea" d="M63 0H376V142H63Z" stroke="none"/>
+      <path fill="#f6ce96" d="M64 93H232V0H65ZM243 93H376V0H243Z" stroke="none"/>
+      <path d="M25 143V93H130V140M215 143V78H304V143M317 144V44H364V143M371 144V86H395" fill="#9cbbb9" stroke="none"/>
+      <path d="M335 58V98 M347 58V91 M262 87V115 M275 87V108" stroke-width="5" stroke="#e6eeea" stroke-dasharray="6 9"/>
+      <path d="M0 145H376M64 -4V146M238 -4V146" stroke="#759796" stroke-width="10"/>
+      <path d="M266 -20L173 144H230L321 -20M331 -20L238 144H251L344 -20" stroke="none" fill="white" opacity=".34"/>
+      <path d="M18 245V105Q18 81 45 81H137Q162 81 162 113V244" fill="#446766"/>
+      <path d="M28 238V112Q28 93 48 93H101" stroke="#799692" stroke-width="3"/>
+      <path d="M349 214L329 105L389 99V215" fill="#326062"/>
+      <path d="M341 116L356 200" stroke="#91b1aa" stroke-width="4"/>
+    </g>
+    <g id="chest">
+      <path d="M-78 131Q-80 64 -50 33L42 27Q68 56 64 131" fill="#b2c3c6"/>
+      <path d="M-40 115L-37 61H38L40 118" fill="#f8f8f3" stroke="none"/>
+      <path d="M-44 52L-7 112L44 58" stroke="#d48845" stroke-width="8"/>
+      <path d="M-57 34L-60 57L-23 92L37 62L54 35" fill="#53879b"/>
+      <path d="M-60 57L-23 81L9 68" stroke="#add5db" stroke-width="2"/>
+    </g>
+    <g id="face">
+      <path d="M-65 -22 Q-76 -53 -64 -76 Q-55 -85 -27 -55 Q-1 -62 27 -53 Q57 -84 67 -74 Q74 -51 63 -22 C99 29 54 60 3 61 C-54 61 -98 27 -65 -22Z" fill="#d3dfe0"/>
+      <path d="M-57 -31 Q-65 -45 -60 -65 Q-52 -65 -38 -49M40 -48Q50 -60 60 -63 Q64 -49 56 -34" fill="#eaa797" stroke="none"/>
+      <path d="M-33 -50 Q-24 -29 -17 -27L-15 -55L-7 -56Q-3 -30 1 -33Q6 -34 8 -56L22 -54L16 -28Q27 -32 34 -46" fill="#95afb2" stroke="none"/>
+      <path d="M-69 -4 C-47 -25 -29 -29 1 -20 Q40 -30 65 -7 C91 30 48 58 4 59 C-50 59 -87 30 -69 -4" fill="#faf9f3" stroke="none"/>
+      <path d="M-68 -7L-51 -4L-72 1M-73 9L-55 11L-72 17 M69 -8L54 -3L73 -1M74 9L57 12L71 17" fill="#93adb1" stroke="none"/>
+      <path d="M-44 15L-87 10 M-43 21L-84 27 M48 16L88 12 M47 23L84 29" stroke-width="2"/>
+      <path d="M-6 12Q1 9 9 12Q7 17 2 19Q-4 18 -6 12Z" stroke-width="2" fill="#e99383"/>
+      <path d="M2 19Q0 28 -12 24 M2 19Q4 28 14 24" stroke-width="2.4"/>
+    </g>
+    <g id="eyes">
+      <circle r="16" fill="#bed0c0"/><circle cx="4" cy="-2" r="12" fill="#193e40" stroke="none"/>
+      <circle cx="8" cy="-7" r="3.8" fill="white" stroke="none"/>
+    </g>
+    <g id="desk">
+      <rect x="-4" y="216" width="389" height="63" fill="#edc792"/>
+      <path d="M-20 273H191L183 233H-10" fill="#94aaa8"/>
+      <path d="M-20 267H188L180 228H-10" fill="#e4e8df"/>
+      <path d="M-10 263L175 263L169 232H-10" fill="url(#keys)" stroke="none"/>
+      <path d="M75 212Q77 190 104 195Q130 199 125 215C120 229 70 229 75 212Z" fill="#fcfaf4"/>
+      <path d="M90 222Q89 217 92 213M105 222Q104 217 107 213" stroke-width="2"/>
+      <ellipse cx="277" cy="246" rx="43" ry="12" stroke="none" fill="#bb835e" opacity=".57"/>
+    </g>
+    <g id="mouse">
+      <path d="M-33 5 Q-32 -19 -3 -20 Q29 -20 33 5Q33 17 4 17H-10Q-33 17 -33 5Z" fill="#e76838"/>
+      <path d="M-32 6H31M-1 -19L0 6" stroke-width="2"/><rect x="-4" y="-13" width="7" height="11" fill="#ffdda7" rx="3" stroke-width="2"/>
+    </g>
+    <g id="arm">
+      <path d="M0 0 C18 -10 44 -15 66 -13 C99 -11 100 23 81 26 Q39 30 9 35" fill="#f8f8f3"/>
+      <path d="M81 26Q86 18 80 13M67 26Q72 18 67 14" stroke-width="2.2"/>
+      <path d="M22 -6Q29 -2 27 10Q40 1 33 -9 M41 -9Q50 -1 48 6Q57 -2 53 -11" fill="#9bb2b7" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1200" height="364" rx="12" fill="#f6f2e8" stroke="none"/>
+  <g transform="translate(18 18)" clip-path="url(#frame)">
+    <use xlink:href="#office"/>
+    <use xlink:href="#chest" transform="translate(148 109)"/>
+    <g transform="translate(161 104) rotate(8)">
+      <use xlink:href="#face"/><use xlink:href="#eyes" x="-26" y="-4"/><use xlink:href="#eyes" x="33" y="-4"/>
+    </g>
+    <use xlink:href="#desk"/>
+    <use xlink:href="#mouse" transform="translate(276 235) rotate(24)"/>
+    <use xlink:href="#arm" transform="translate(176 178) rotate(16)"/>
+    <path d="M175 26L181 9 M190 28L204 11 M203 34L219 28" stroke="#bb431e" stroke-width="5"/>
+  </g>
+  <g transform="translate(412 18)" clip-path="url(#frame)">
+    <use xlink:href="#office"/>
+    <use xlink:href="#chest" transform="translate(138 113)"/>
+    <g transform="translate(139 109) rotate(-7)">
+      <use xlink:href="#face"/><use xlink:href="#eyes" transform="translate(-27 -3) scale(1.12)"/><use xlink:href="#eyes" transform="translate(32 -3) scale(1.12)"/>
+      <ellipse cx="2" cy="28" rx="6" ry="6" fill="#ae5648" stroke-width="2"/>
+    </g>
+    <use xlink:href="#desk"/>
+    <use xlink:href="#mouse" transform="translate(276 235) rotate(24)"/>
+    <use xlink:href="#arm" transform="translate(174 181) rotate(-7)"/>
+    <g fill="#193e40" stroke="none"><circle cx="245" cy="78" r="5"/><circle cx="264" cy="78" r="5"/><circle cx="283" cy="78" r="5"/></g>
+  </g>
+  <g transform="translate(806 18)" clip-path="url(#frame)">
+    <use xlink:href="#office"/>
+    <use xlink:href="#chest" transform="translate(136 112)"/>
+    <g transform="translate(149 119) rotate(12)">
+      <use xlink:href="#face"/>
+      <path d="M-43 -4Q-31 22 -13 -2M16 -2Q33 23 46 -3" fill="#193e40"/>
+      <path d="M-45 -5L-11 -2M14 -2L48 -4" stroke-width="4"/>
+      <path d="M-39 -16L-24 -11M25 -11L41 -17" stroke-width="2.5"/>
+    </g>
+    <use xlink:href="#desk"/>
+    <use xlink:href="#arm" transform="translate(162 181) rotate(29)"/>
+    <use xlink:href="#mouse" transform="translate(275 239)"/>
+    <path d="M205 258H224M311 223H360M311 258H360" stroke="#b63d19" stroke-dasharray="5 6" stroke-width="2"/>
+    <path d="M298 170L302 188L318 193L302 198L298 214L294 198L279 193L294 188Z" stroke="#b63d19" fill="#fff8cf" stroke-width="2"/>
+  </g>
+  <g stroke="none" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="600" fill="#143c3b">
+    <text x="34" y="335"><tspan fill="#b63d19">01</tspan>　听到名字，伸爪</text>
+    <text x="428" y="335"><tspan fill="#b63d19">02</tspan>　对方改口，悬住</text>
+    <text x="822" y="335"><tspan fill="#b63d19">03</tspan>　顺手把鼠标摆正</text>
+  </g>
+</svg>

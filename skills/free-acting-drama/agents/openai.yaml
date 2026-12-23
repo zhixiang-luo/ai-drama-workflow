@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 短剧自由表演"
+  short_description: "从一句故事到可试拍的分镜，用多参考图安排表演、原声和剪辑"
+  default_prompt: "请用 $free-acting-drama 把我的故事写成一场不锁首尾帧的短剧，先交一镜试拍单。"

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>一镜试拍单 · AI 短剧自由表演</title>
+<style>
+  :root {
+    --paper: #f6f2e8;
+    --ink: #143c3b;
+    --quiet: #526865;
+    --line: #c6cdc1;
+    --rust: #b63d19;
+    --orange: #ff9663;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper); color: var(--ink); margin: 0;
+    font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  h1, h2, p { margin: 0; }
+  h1, h2 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; }
+  h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.35; letter-spacing: .04em; }
+  h2 { font-size: 1.34rem; line-height: 1.4; }
+  .page { width: min(1140px, 92%); margin: auto; padding: 28px 0 50px; }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .mast { border-bottom: 2px solid var(--ink); padding-bottom: 12px; font-weight: 650; }
+  .brand { display: inline-flex; gap: 10px; align-items: center; }
+  .brand::before {
+    content: ""; width: 36px; height: 15px; transform: skew(-18deg);
+    background: repeating-linear-gradient(to right, var(--rust) 0 7px, transparent 7px 12px);
+  }
+  .mono, .num { font: 600 .8rem/1.4 ui-monospace, monospace; letter-spacing: .09em; }
+  .intro { padding: 24px 0; }
+  .muted { font-size: .9rem; color: var(--quiet); }
+  main { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+  main > * { min-width: 0; }
+  section { border-top: 1px solid var(--line); padding: 16px 0 20px; }
+  .num { color: var(--rust); margin-right: .7rem; }
+  label { display: block; font-weight: 600; font-size: .9rem; margin-top: 13px; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 14px; }
+  input, textarea {
+    display: block; width: 100%; margin-top: 5px; padding: 9px 12px;
+    color: var(--ink); background: #fffdf7; border: 1px solid #acb9ad; border-radius: 5px;
+    font: 400 1rem/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  textarea { resize: vertical; min-height: 3.1em; field-sizing: content; }
+  input:focus, textarea:focus, button:focus-visible, a:focus-visible {
+    outline: 3px solid #d97645; outline-offset: 2px;
+  }
+  button, a {
+    cursor: pointer; font-family: inherit; font-size: .92rem; font-weight: 600; line-height: 1.5;
+    color: var(--ink); text-decoration: underline; text-underline-offset: 5px;
+    border: 0; background: transparent; padding: 9px 0;
+  }
+  button:hover, a:hover { color: var(--rust); }
+  .jump { display: none; }
+  aside {
+    position: sticky; top: 18px; padding: clamp(20px, 3vw, 32px); border-radius: 8px;
+    background: var(--ink); color: #fffaf0; scroll-margin: 12px;
+  }
+  aside .mono { color: var(--orange); }
+  #draft {
+    border-block: 1px solid #54726c; margin: 18px 0; padding: 18px 0;
+    white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.85;
+    max-height: min(46vh, calc(100vh - 350px)); overflow-y: auto; scrollbar-color: #78908a var(--ink);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions button {
+    flex: 1 1 auto; border: 1px solid #819a93; border-radius: 5px; padding: 11px;
+    color: inherit; text-decoration: none; font-weight: 650;
+  }
+  #copy { background: var(--orange); border-color: var(--orange); color: #232c27; }
+  .actions button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+  #notice { color: #ffd2ad; font-size: .88rem; margin-top: 8px; }
+  aside .muted { color: #c6d8d2; margin-top: 14px; }
+  aside .jump { color: inherit; }
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; gap: 4px; }
+    .page { padding-top: 16px; }
+    .jump { display: inline-block; }
+    .intro { padding: 18px 0 10px; }
+    aside { position: static; }
+    #draft { max-height: none; }
+    .mast .mono { display: none; }
+  }
+  @media (max-height: 650px) {
+    aside { position: static; }
+  }
+  @media print {
+    main { display: block; }
+    button, .intro nav, form, aside .jump, #notice, aside .muted { display: none; }
+    aside { position: static; padding: 0; color: black; background: white; }
+    #draft { max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast line">
+    <span class="brand">AI 短剧 · 自由表演</span>
+    <span class="mono">AI DRAMA WORKFLOW &nbsp; / &nbsp; 01</span>
+  </header>
+  <div class="line intro" id="edit">
+    <div>
+      <h1>一镜试拍单</h1>
+      <p class="muted">先想好他要做什么，再写哪一件事让他改了主意。</p>
+    </div>
+    <nav class="line" aria-label="试拍单操作">
+      <button id="clear" type="button">清空示例</button>
+      <button id="restore" type="button">恢复示例</button>
+      <a class="jump" href="#preview">看提示词 ↓</a>
+    </nav>
+  </div>
+  <main>
+    <form autocomplete="off" id="card">
+      <section>
+        <h2><span class="num">01</span>谁在场</h2>
+        <div class="row">
+          <label>镜头名<input name="title" value="八喜 · 摆正鼠标" placeholder="给这条戏起个名字"></label>
+          <label>生成时长（秒）<input name="seconds" type="number" required min="0" step="any" value="6" placeholder="6"></label>
+        </div>
+        <p class="muted" style="margin-top:8px">生成时长含剪辑余量。比如成片留 5 秒，前后各留 1 秒，这里填 7。</p>
+        <label>角色与造型
+          <textarea name="cast" rows="2" placeholder="这一镜要认得出的长相和装束">刘八喜是一只写实英短银渐层，系蓝灰方巾，胸前挂着工牌。老马只在画外说话。</textarea>
+        </label>
+        <label>场景与道具
+          <textarea name="place" rows="2" placeholder="地点、光线、道具的位置">傍晚的办公室，八喜坐在工位上。键盘右边的鼠标微微歪着。</textarea>
+        </label>
+      </section>
+      <section>
+        <h2><span class="num">02</span>哪一下变了</h2>
+        <label>原本要做什么
+          <textarea name="before" rows="2" placeholder="一个能看见目的的动作">老马在画外喊“八喜，我那个新键盘……” 八喜利索地侧身，前爪探向鼠标。</textarea>
+        </label>
+        <label>听见或看见了什么
+          <textarea name="cue" rows="2" placeholder="哪句话或哪个动作打断了他">老马改口“哦，对，我找小智就行了。”</textarea>
+        </label>
+        <label>最后改做了什么
+          <textarea name="after" rows="3" placeholder="写到观众看懂他改变主意的那一刻">八喜的爪悬在半空，嘴里漏出一声短喵。他朝老马那边瞥了一眼，顺势用爪侧把鼠标摆正，认真看了一眼才收爪。</textarea>
+        </label>
+      </section>
+      <section>
+        <h2><span class="num">03</span>让观众看清、听清</h2>
+        <label>镜头与构图
+          <textarea name="lens" rows="2" placeholder="怎么拍才不会漏掉关键动作">工位侧面中景，机位固定，猫脸、前爪和鼠标始终在画内。保留收爪后的停顿。</textarea>
+        </label>
+        <label>声音
+          <textarea name="sound" rows="2" placeholder="谁开口、何时停、保留哪些现场声">老马声音从画右传来，八喜只在短喵时张嘴，随即合上。保留办公室底噪和鼠标轻擦桌面的声音，没有点击声、配乐、旁白、额外对白、字幕或水印。</textarea>
+        </label>
+        <label>参考图用途 <span class="muted">（选填，图片需在视频工具里另挂）</span>
+          <textarea name="refs" rows="2" placeholder="按实际挂图顺序写明每张图管什么">图一只参考八喜的长相和装束，图二只参考工位布局与光向。</textarea>
+        </label>
+      </section>
+    </form>
+    <aside id="preview" aria-label="实时预览">
+      <div class="line">
+        <h2>视频提示词</h2>
+        <span class="mono" id="length"></span>
+      </div>
+      <noscript>请在浏览器中启用 JavaScript，以预览和导出提示词。</noscript>
+      <div id="draft" tabindex="0" aria-label="可选择复制的提示词"></div>
+      <div class="actions">
+        <button type="button" id="copy">复制提示词</button>
+        <button type="button" id="download">下载 Markdown</button>
+      </div>
+      <p role="status" id="notice"></p>
+      <p class="muted">本页离线拟稿，不生成视频，也不自动保存。关闭前请复制或下载。拍摄时另选多图参考模式，不指定首尾帧。</p>
+      <a class="jump" href="#edit">回到表单 ↑</a>
+    </aside>
+  </main>
+</div>
+<script>
+  const byId = id => document.getElementById(id);
+  const form = byId('card');
+  const draft = byId('draft');
+  const notice = byId('notice');
+  const fields = Array.from(form.elements);
+  const value = name => form.elements.namedItem(name).value.trim();
+  const isExample = () => fields.every(field => field.value === field.defaultValue);
+  const duration = () => Number(value('seconds'));
+
+  function sentence(name) {
+    const text = value(name);
+    if (!text || /[。？！…!?.”」』]$/.test(text)) return text;
+    return text + '。';
+  }
+
+  function update() {
+    notice.textContent = '';
+    byId('clear').textContent = isExample() ? '清空示例' : '清空表单';
+    const seconds = duration();
+    const valid = seconds > 0 && Number.isFinite(seconds);
+    byId('length').textContent = valid ? seconds + ' 秒' : '时长待填';
+    form.elements.namedItem('seconds').setCustomValidity(valid ? '' : '请填写大于零的秒数。');
+    const content = [
+      [valid ? '连续拍摄 ' + seconds + ' 秒。' : '', sentence('place'), sentence('cast'), sentence('lens')].join(''),
+      ['before', 'cue', 'after'].map(sentence).join(''),
+      sentence('sound'),
+      sentence('refs') + '不指定首尾帧，不固定中间姿势，让动作自然连贯。'
+    ];
+    draft.textContent = content.filter(Boolean).join('\n\n');
+  }
+
+  function replaceCard(restore) {
+    const changed = !isExample() && fields.some(field => field.value.trim());
+    if (changed && !confirm('这会替换当前草稿。确定继续吗？')) return;
+    if (restore) form.reset();
+    else fields.forEach(field => { field.value = ''; });
+    update();
+    fields[0].focus();
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', update);
+  byId('clear').onclick = () => replaceCard(false);
+  byId('restore').onclick = () => replaceCard(true);
+
+  byId('copy').onclick = async () => {
+    if (!form.reportValidity()) return;
+    try {
+      await navigator.clipboard.writeText(draft.textContent);
+      notice.textContent = '提示词已复制。';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(draft);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notice.textContent = '浏览器未允许自动复制。已选中文字，请按 ⌘C 或 Ctrl+C，手机请长按复制。';
+    }
+  };
+
+  byId('download').onclick = () => {
+    if (!form.reportValidity()) return;
+    const title = value('title') || '一镜试拍单';
+    const markdown = '# ' + title + '\n\n## 视频提示词\n\n' + draft.textContent +
+      '\n\n## 试拍检查\n\n- [ ] 按实际用途挂参考图，不指定首尾帧。' +
+      '\n- [ ] 核对时长、条数与本次费用。' +
+      '\n- [ ] 遮住字幕，能看懂角色改了主意。' +
+      '\n- [ ] 打开声音，核对对白和动作是否对上。\n';
+    const url = URL.createObjectURL(new Blob([markdown], {type: 'text/markdown;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = '试拍单-' + title.replace(/[\\/:*?"<>|]/g, '-').slice(0, 54) + '.md';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    notice.textContent = '已请求下载，请检查浏览器的下载记录。';
+  };
+  update();
+</script>
+</body>
+</html>
