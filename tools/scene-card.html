@@ -138,7 +138,7 @@
           <textarea name="cue" rows="2" placeholder="哪句话或哪个动作打断了他">老马改口“哦，对，我找小智就行了。”</textarea>
         </label>
         <label>最后改做了什么
-          <textarea name="after" rows="3" placeholder="写到观众看懂他改变主意的那一刻">八喜的爪悬在半空，嘴里漏出一声短喵。他朝老马那边瞥了一眼，顺势用爪侧把鼠标摆正，认真看了一眼才收爪。</textarea>
+          <textarea name="after" rows="3" placeholder="写到观众看懂他改变主意的那一刻">八喜的爪悬在半空。他朝老马那边瞥了一眼，顺势用爪侧把鼠标摆正，认真看了一眼才收爪。</textarea>
         </label>
       </section>
       <section>
@@ -146,12 +146,19 @@
         <label>镜头与构图
           <textarea name="lens" rows="2" placeholder="怎么拍才不会漏掉关键动作">工位侧面中景，机位固定，猫脸、前爪和鼠标始终在画内。保留收爪后的停顿。</textarea>
         </label>
-        <label>声音
-          <textarea name="sound" rows="2" placeholder="谁开口、何时停、保留哪些现场声">老马声音从画右传来，八喜只在短喵时张嘴，随即合上。保留办公室底噪和鼠标轻擦桌面的声音，没有点击声、配乐、旁白、额外对白、字幕或水印。</textarea>
+        <label>同期声音
+          <textarea name="sound" rows="4" placeholder="哪一下开口或停声，声音从哪里来，听者怎么接，物件碰到时能听见什么">老马的声音从画右传来。他话音刚落，八喜的爪还悬着，嘴微微张开，漏出一声短喵，尾音低下去，随即合嘴。八喜只发自然猫声。保留办公室底噪，鼠标移动时轻擦桌面。没有点击声、配乐、旁白、额外对白、字幕或水印。</textarea>
         </label>
         <label>参考图用途 <span class="muted">（选填，图片需在视频工具里另挂）</span>
           <textarea name="refs" rows="2" placeholder="按实际挂图顺序写明每张图管什么">图一只参考八喜的长相和装束，图二只参考工位布局与光向。</textarea>
         </label>
+      </section>
+      <section>
+        <h2><span class="num">04</span>留给剪辑</h2>
+        <label>后期字幕／内心 OS <span class="muted">（选填）</span>
+          <textarea name="post" rows="2" aria-describedby="post-help" placeholder="按出现顺序分行写，注明触发点和字幕内容">八喜短喵时，黄字“好嘞……”</textarea>
+        </label>
+        <p class="muted" id="post-help">译文和心里话只填在这里。下载 Markdown 会单独保留这一栏，复制视频提示词时不会带上。</p>
       </section>
     </form>
     <aside id="preview" aria-label="实时预览">
@@ -166,7 +173,7 @@
         <button type="button" id="download">下载 Markdown</button>
       </div>
       <p role="status" id="notice"></p>
-      <p class="muted">本页离线拟稿，不生成视频，也不自动保存。关闭前请复制或下载。拍摄时另选多图参考模式，不指定首尾帧。</p>
+      <p class="muted">离线拟稿，不生成视频或自动保存。拍摄时另选多图参考，不指定首尾帧。要保留后期字幕，请在关闭前下载 Markdown。</p>
       <a class="jump" href="#edit">回到表单 ↑</a>
     </aside>
   </main>
@@ -235,11 +242,16 @@
   byId('download').onclick = () => {
     if (!form.reportValidity()) return;
     const title = value('title') || '一镜试拍单';
+    const post = value('post');
     const markdown = '# ' + title + '\n\n## 视频提示词\n\n' + draft.textContent +
+      (post ? '\n\n## 后期字幕／内心 OS（仅供剪辑）\n\n' + post.replace(/\n/g, '  \n') : '') +
       '\n\n## 试拍检查\n\n- [ ] 按实际用途挂参考图，不指定首尾帧。' +
       '\n- [ ] 核对时长、条数与本次费用。' +
-      '\n- [ ] 遮住字幕，能看懂角色改了主意。' +
-      '\n- [ ] 打开声音，核对对白和动作是否对上。\n';
+      '\n- [ ] 静音、遮住字幕，能看懂角色改了主意。' +
+      '\n- [ ] 单听原声，核对声源、语气、停顿和人名，有没有漏声或多余人声。' +
+      '\n- [ ] 连画面回放，核对开合嘴、听者反应和物件接触声的时机。' +
+      (post ? '\n- [ ] 字幕对准相应动作，检查仅供观众阅读的文字有没有被念出来。' : '') +
+      (post && value('cast').includes('八喜') ? '\n- [ ] 八喜对外回应的黄字逐句对上自然猫叫，长句可分声，内心 OS 不配喵。' : '') + '\n';
     const url = URL.createObjectURL(new Blob([markdown], {type: 'text/markdown;charset=utf-8'}));
     const link = document.createElement('a');
     link.href = url;
